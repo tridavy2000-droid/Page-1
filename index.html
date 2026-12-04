@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MASS100 рацион</title>
+<meta name="description" content="Готовый рацион для набора массы: граммовки под твой вес, список покупок и цена. Рацион на 3 дня бесплатно.">
+<meta name="theme-color" content="#070A00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Simonetta:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap">
+<style>
+:root{--bg:#070A00;--cd:#0e100c;--tx:#fff;--mu:#9b9b95;--ln:rgba(255,255,255,.09);--ac:#F84915;--am:#F2E4C9;--ser:Cormorant,Simonetta,Georgia,serif;--sn:Inter,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:300 17px/1.55 var(--sn);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:80px 0;position:relative}
+h1,h2,h3{font-family:var(--sn);font-weight:400;letter-spacing:-.03em;line-height:1.02;margin:0}
+h1{font-size:clamp(46px,12vw,76px);margin-bottom:8px}
+h2{font-size:clamp(34px,8vw,60px);margin-bottom:14px}
+h3{font-size:22px;font-weight:400;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+em{font-family:inherit;font-style:normal;font-weight:inherit;color:var(--ac);letter-spacing:inherit}
+.ey{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:400;margin-bottom:14px}
+.mu{color:var(--mu)}
+.lead{font-size:clamp(17px,4.4vw,21px);color:#d8d6d0;max-width:560px;margin:18px 0 28px}
+.note{font-size:13px;color:var(--mu);margin-top:12px}
+.todo{color:var(--am)}
+
+/* background stripes + glow */
+.stripes{position:absolute;inset:0;pointer-events:none;overflow:hidden;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 84px);
+ -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 92%);mask-image:linear-gradient(180deg,#000 0,transparent 92%)}
+.arc{position:absolute;pointer-events:none;border-radius:50%;border:1px solid rgba(248,73,21,.55);box-shadow:0 0 60px rgba(248,73,21,.35),inset 0 0 60px rgba(248,73,21,.18)}
+.arc.a1{width:900px;height:900px;right:-420px;top:-300px}
+.arc.a2{width:640px;height:640px;right:-300px;top:-170px;border-color:rgba(248,73,21,.3)}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(620px 420px at 100% -4%,rgba(248,73,21,.26),transparent 70%),radial-gradient(520px 380px at -10% 48%,rgba(248,73,21,.09),transparent 70%)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,10,0,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:400;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+nav{display:none;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--mu);transition:color .2s}
+nav a:hover{color:#fff}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ac);color:#fff;text-decoration:none;border-radius:999px;padding:6px 6px 6px 24px;min-height:52px;font:600 15px var(--sn);box-shadow:0 8px 28px rgba(248,73,21,.38);border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:hover{box-shadow:0 12px 40px rgba(248,73,21,.6)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+.btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::before{left:130%}
+.btn i{font-style:normal;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .25s}
+.btn:hover i{transform:translateX(3px) rotate(-45deg)}
+.btn.sm{min-height:42px;padding:4px 4px 4px 18px;font-size:14px}
+.btn.sm i{width:32px;height:32px;font-size:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+.words span{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.words span b{display:inline-block;font-weight:inherit;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.07s)}
+.words.in span b{transform:none}
+.nojs .words span b{transform:none}
+
+/* hero */
+.hero{padding:48px 0 84px;overflow:hidden}
+.hero .wrap{display:grid;gap:44px;align-items:center;position:relative}
+.cards3{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-block;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 0 16px rgba(248,73,21,.35)}
+.pill.am{border-color:var(--am);color:var(--am);box-shadow:0 0 16px rgba(242,228,201,.3)}
+
+/* phone */
+.phone{width:min(300px,100%);margin:0 auto;border-radius:38px;padding:10px;background:linear-gradient(160deg,#2a2c26,#0c0e08);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(248,73,21,.25);transform:rotate(3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}
+.scr{border-radius:30px;background:#0a0c07;padding:18px 14px 16px;min-height:480px;border:1px solid var(--ln)}
+.scr .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.scr .top b{font-weight:400;font-size:20px}
+.scr .top em{font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tile{aspect-ratio:1;border-radius:12px;border:1px solid var(--ln);background:#12140f;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mu);transition:all .5s}
+.tile.on{background:rgba(242,228,201,.14);border-color:var(--am);color:var(--am);box-shadow:0 0 14px rgba(242,228,201,.35)}
+.tile.cur{border-color:var(--ac);color:#fff;box-shadow:0 0 14px rgba(248,73,21,.5)}
+.scr .meter{margin-top:18px;height:6px;border-radius:6px;background:#1a1c15;overflow:hidden}
+.scr .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--am));transition:width .5s}
+.scr .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:8px}
+.scr .mm{margin-top:18px;border:1px solid var(--ln);border-radius:16px;padding:12px;background:linear-gradient(180deg,#12140f,#0b0d08)}
+.scr .mm .r{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+.badge{position:absolute;font-size:12px;border-radius:999px;padding:7px 13px;background:rgba(14,16,12,.9);border:1px solid var(--ln);backdrop-filter:blur(6px)}
+
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:18px 0;background:rgba(255,255,255,.015)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font-size:clamp(22px,5vw,34px);font-weight:400;letter-spacing:-.02em;white-space:nowrap}
+.mq span:nth-child(even){font-family:var(--sn);font-weight:400;color:var(--ac)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* cards */
+.card{background:linear-gradient(180deg,#12140f,#0b0d08);border:1px solid var(--ln);border-radius:24px;padding:24px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.card.hv:hover{border-color:rgba(248,73,21,.55);transform:translateY(-4px)}
+.card.hv::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:var(--mx,50%);top:var(--my,0);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(248,73,21,.22),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card.hv:hover::after{opacity:1}
+.grid2,.grid3{display:grid;gap:14px;margin-top:34px}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;margin-bottom:12px}
+
+/* calculator */
+.calc{display:grid;gap:18px;margin-top:34px}
+.kc{font-size:clamp(64px,17vw,120px);font-weight:400;letter-spacing:-.05em;line-height:1}
+.kc small{font-size:.28em;color:var(--mu);letter-spacing:0;margin-left:8px}
+.wv{font-family:var(--sn);font-weight:400;color:var(--ac);font-size:44px;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:10px 0 0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ac) var(--p),#2a2c26 var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#2a2c26}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:0;margin-top:-12px;box-shadow:0 0 0 6px rgba(248,73,21,.35),0 0 24px rgba(248,73,21,.7)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(248,73,21,.35),0 0 24px rgba(248,73,21,.7)}
+.macro{margin-top:14px}
+.macro .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.macro .t{height:8px;border-radius:8px;background:#1a1c15;overflow:hidden}
+.macro .t i{display:block;height:100%;border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* day card */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px;font:400 14px var(--sn);cursor:pointer;transition:all .25s;position:relative}
+.tb.on{border-color:var(--ac);color:var(--ac);box-shadow:0 0 16px rgba(248,73,21,.4)}
+.tb.dn::after{content:"✓";color:var(--am);margin-left:6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:17px;animation:fi .45s both}
+.row:last-of-type{border:0}
+.row b{font-weight:400}
+@keyframes fi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.done{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ck{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:10px 20px;font:600 14px var(--sn);cursor:pointer;transition:all .3s}
+.ck.on{border-color:var(--am);background:rgba(242,228,201,.14);color:var(--am);box-shadow:0 0 18px rgba(242,228,201,.35)}
+.ring{width:96px;height:96px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#1a1c15}
+.ring .fg{stroke:var(--am);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(242,228,201,.6))}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:22px}
+.daygrid{display:grid;gap:20px}
+
+/* timeline */
+.tl{margin-top:40px;position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--ln)}
+.tl .fill{position:absolute;left:7px;top:6px;width:1px;height:0;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.st{position:relative;padding-bottom:40px}
+.st:last-child{padding-bottom:0}
+.st::before{content:"";position:absolute;left:-30px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid #555;transition:all .5s}
+.st.in::before{border-color:var(--ac);background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.st .n{font-family:var(--sn);font-weight:400;color:var(--ac);font-size:20px}
+.chk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:center;color:#cfcdc7;font-size:16px;opacity:.35;transition:opacity .5s calc(var(--k)*.25s)}
+.chk li::before{content:"✓";width:22px;height:22px;border-radius:50%;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .5s calc(var(--k)*.25s);flex:none}
+.st.in .chk li{opacity:1}
+.st.in .chk li::before{border-color:var(--am);color:var(--am);background:rgba(242,228,201,.12)}
+
+/* bento */
+.bento{display:grid;gap:14px;margin-top:34px}
+.bn{font-size:clamp(54px,12vw,84px);font-weight:400;letter-spacing:-.04em;line-height:1}
+.bn em{font-size:.7em}
+
+/* fridge */
+.dsel{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.dsel button{width:46px;height:46px;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff;font:400 16px var(--sn);cursor:pointer;transition:all .25s}
+.dsel button.on{background:var(--ac);border-color:var(--ac);box-shadow:0 0 18px rgba(248,73,21,.55)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1px solid var(--ln);background:#12140f;border-radius:16px;padding:10px 14px;font-size:15px;animation:pop .5s both;animation-delay:var(--d,0s)}
+.chip b{font-weight:400;color:var(--am);margin-left:6px}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* price */
+.price{display:grid;gap:24px}
+.big{font-size:clamp(64px,18vw,120px);font-weight:400;letter-spacing:-.05em;line-height:1}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid var(--ln)}
+.list li:last-child{border:0}
+.list li::before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px rgba(248,73,21,.7)}
+.list.ok li::before{background:var(--am);box-shadow:0 0 10px rgba(242,228,201,.6)}
+
+/* faq */
+details{border-bottom:1px solid var(--ln);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-size:19px;font-weight:400;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--ac);font-weight:400;transition:transform .25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0 0 20px;color:#cfcdc7;max-width:640px}
+
+.cta-final{text-align:center;padding:110px 0;overflow:hidden}
+.cta-final h2{margin-left:auto;margin-right:auto;max-width:700px}
+.cta-final .lead{margin-left:auto;margin-right:auto}
+.cta-final .arc{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);width:760px;height:760px;opacity:.7}
+footer{border-top:1px solid var(--ln);padding:36px 0 48px;color:var(--mu);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+footer a{color:var(--mu)}
+
+/* sticky cta + toast */
+#sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#sticky.show{transform:none}
+#sticky .btn{width:100%}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#14160f;border:1px solid var(--am);color:var(--am);border-radius:16px;padding:14px 18px;font-size:14px;max-width:min(92vw,420px);text-align:center;opacity:0;pointer-events:none;transition:all .4s;z-index:40}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:860px){
+ .wrap{padding:0 32px}
+ section{padding:120px 0}
+ nav{display:flex}
+ .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
+ .grid2{grid-template-columns:repeat(2,1fr)}
+ .grid3{grid-template-columns:repeat(3,1fr)}
+ .calc{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+ .daygrid{grid-template-columns:1.2fr .8fr;align-items:center}
+ .bento{grid-template-columns:repeat(6,1fr)}
+ .bento .b1{grid-column:span 3}.bento .b2{grid-column:span 3}
+ .bento .b3{grid-column:span 2}.bento .b4{grid-column:span 2}.bento .b5{grid-column:span 2}
+ .price{grid-template-columns:1fr 1fr;align-items:center}
+ #sticky{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{animation:none!important;transition-duration:.01ms!important}
+ .rv,.words span b{opacity:1;transform:none}
+}
+
+/* ===== спокойная версия: меньше свечения, меньше движения ===== */
+body{font-weight:400;line-height:1.65}
+.mu{color:#a9a9a2}
+.lead{color:#e3e1db}
+.glow{background:radial-gradient(700px 480px at 100% -6%,rgba(248,73,21,.11),transparent 70%)}
+.stripes{background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 96px)}
+.arc{box-shadow:none;border-color:rgba(248,73,21,.22)}
+.btn,.btn:hover{box-shadow:none}
+.btn:hover{background:#ff5a2a}
+.pill,.pill.am,.ck.on,.tile.on,.tile.cur,.tb.on,.dsel button.on,.list li::before,.list.ok li::before,.st.in::before,#bar,.ring .fg{box-shadow:none;filter:none}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(248,73,21,.22)}
+input[type=range]::-moz-range-thumb{box-shadow:0 0 0 5px rgba(248,73,21,.22)}
+.card{background:#0d0f0a;border-color:rgba(255,255,255,.07)}
+section{padding:96px 0}
+.hero{padding:56px 0 104px}
+.tl .fill{box-shadow:none}
+.num,.st .n{opacity:.9}
+.macro .t i{opacity:.85}
+
+@media (min-width:860px){section{padding:144px 0}}
+
+/* градиент заголовков как в референсе: светлый персик -> оранжевый, слева направо */
+.gt,.gt-w{background-image:linear-gradient(90deg,#FFE3D6 0%,#FFB59A 28%,#F84915 72%,#F84915 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h2.gt{width:fit-content;max-width:100%}
+.cta-final h2.gt{margin-left:auto;margin-right:auto}
+.gt em,.gt-w em{color:inherit;-webkit-text-fill-color:inherit}
+.words span b.gt-w{background-repeat:no-repeat}
+.big,.kc{font-weight:400;letter-spacing:-.05em}
+ 
+:root{--bg:#101010;--cd:#191919;--ac:#ff7837;--am:#ffe1c5;--mu:#b0b0b0}
+body{background:#101010} header{background:rgba(16,16,16,.94)} .card,.scr,.scr .mm{background:#191919} h1,h2{font-weight:600;letter-spacing:-.055em} .hero h1{font-size:clamp(43px,9vw,82px)} .hero .wrap{gap:30px} .stat{flex:1;min-width:85px;border-top:1px solid #555;padding:12px 0;font-size:12px;color:var(--mu)} .stat b{display:block;font-size:30px;color:var(--ac);line-height:1.1} .preview-note{font-size:12px;text-align:center;padding:9px 16px;background:#292019;color:#ffd6ba} .story-art{display:grid;align-content:center;min-height:250px;background:radial-gradient(ellipse at top right,#633019,#191919 65%)} .food{min-height:155px;background:linear-gradient(135deg,#292019,#191919 65%)} .foodmark{color:var(--ac);font-size:12px;letter-spacing:.14em;margin-bottom:22px} .phone{animation:none;transform:none} .rv{opacity:1;transform:none} .words span b{transform:none} .btn{color:#151515} .btn i{background:rgba(0,0,0,.12)} section{padding:64px 0} @media(min-width:860px){section{padding:92px 0}}
+</style>
+<script>document.documentElement.className="nojs";</script>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top">MASS<em>100</em></a>
+  <nav><a href="#calc">Расчёт</a><a href="#day">Пример дня</a><a href="#steps">Как это работает</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn sm" href="#" data-bot>Рацион бесплатно <i>→</i></a>
+ </div>
+ <div id="bar"></div>
+</header>
+
+<main id="top"><div class="preview-note">Предварительная версия · продажи и Telegram-бот ещё не запущены</div>
+
+<section class="hero">
+ <div class="stripes"></div><div class="arc a1"></div>
+ <div class="wrap">
+  <div>
+   <div class="ey rv">100MASS / Система питания для набора массы</div>
+   <h1 class="words" id="h1"><span style="--i:0"><b>Хватит</b></span> <span style="--i:1"><b>есть наугад.</b></span> <span style="--i:2"><b><em>Начни набирать массу.</em></b></span></h1>
+   <p class="lead rv" style="--d:.35s">100 дней питания под твой вес. Обычные продукты, понятные порции и список покупок. Меньше хаоса на кухне — больше времени на жизнь и тренировки.</p>
+   <div class="rv" style="--d:.5s"><a class="btn" href="#" data-bot>Забрать рацион на 3 дня бесплатно <i>→</i></a></div>
+   <p class="note rv" style="--d:.6s">Бесплатный старт без оплаты. Бот пока готовится к запуску.</p>
+   <div class="cards3 rv" style="--d:.7s"><div class="stat"><b>100</b>дней питания</div><div class="stat"><b>400</b>шаблонов блюд</div><div class="stat"><b>0 ₽</b>первые 3 дня</div></div>
+  </div>
+  <div class="rv" style="position:relative;--d:.3s">
+   <div class="phone" aria-label="Пример экрана приложения">
+    <div class="scr">
+     <div class="top"><b>Мой план</b><em id="pday">день 1</em></div>
+     <div class="tiles" id="tiles"></div>
+     <div class="meter"><i id="pm"></i></div>
+     <div class="cap"><span id="pc">0 из 10 дней</span><span>MASS100</span></div>
+     <div class="mm">
+      <div class="r"><span class="mu">Завтрак</span><span id="pk">1036 ккал</span></div>
+      <div class="r"><span class="mu">Обед</span><span>1380 ккал</span></div>
+      <div class="r"><span class="mu">Ужин</span><span>694 ккал</span></div>
+      <div class="r"><span class="mu">Перекус</span><span>349 ккал</span></div>
+     </div>
+    </div>
+    <span class="badge" style="left:-4px;top:12%">Завтрак: съел ✓</span>
+    <span class="badge" style="right:-4px;bottom:10%">Список покупок готов</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+ <span>Рацион на каждый день</span><span>граммовки</span><span>Список покупок</span><span>цена дня</span><span>Замена блюд</span><span>отметки прогресса</span>
+ <span>Рацион на каждый день</span><span>граммовки</span><span>Список покупок</span><span>цена дня</span><span>Замена блюд</span><span>отметки прогресса</span>
+</div></div>
+
+<section>
+ <div class="wrap">
+  <div class="ey rv">Знакомо?</div>
+  <h2 class="rv gt">Ешь больше. Тренируешься. <em>А вес стоит?</em></h2>
+  <div class="grid3">
+   <div class="card hv rv"><div class="num" style="font-family:var(--sn);font-weight:400;color:var(--ac);font-size:40px;line-height:1;margin-bottom:10px">01</div><h3>Ешь на глаз</h3><p class="mu" style="margin:0">Сегодня много, завтра как получится. Непонятно, хватает ли еды для роста.</p></div>
+   <div class="card hv rv" style="--d:.1s"><div class="num" style="font-family:var(--sn);font-weight:400;color:var(--ac);font-size:40px;line-height:1;margin-bottom:10px">02</div><h3>Дорого</h3><p class="mu" style="margin:0">Спортивное питание и «правильные» продукты бьют по бюджету студента.</p></div>
+   <div class="card hv rv" style="--d:.2s"><div class="num" style="font-family:var(--sn);font-weight:400;color:var(--ac);font-size:40px;line-height:1;margin-bottom:10px">03</div><h3>Нет времени считать</h3><p class="mu" style="margin:0">Граммы, калории и покупки на неделю отнимают больше времени, чем сама еда.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="story"><div class="wrap"><div class="ey rv">Почему появился 100MASS</div><div class="grid2"><div class="rv"><h2>Больше еды — <em>не всегда больше массы.</em></h2><p class="lead">Я сам пытался набрать вес, просто стараясь есть побольше. Именно поэтому я начал создавать систему, в которой не нужно каждый день гадать, что и сколько съесть.</p><p class="mu">100MASS — попытка превратить питание из ежедневной импровизации в понятный план.</p></div><div class="card rv story-art"><div class="ey">Принцип 100MASS</div><div class="bn">01 <em>→</em> 100</div><h3>Не магия. Система.</h3><p class="mu">План → питание → наблюдение за весом → корректировка.</p></div></div></div></section>
+<section id="calc">
+ <div class="wrap">
+  <div class="ey rv">Попробуй сам</div>
+  <h2 class="rv gt">Твоя норма <em>за секунду</em></h2>
+  <p class="mu rv" style="max-width:560px">Передвинь ползунок. Это упрощённый расчёт по весу, на котором построены порции в рационе MASS100. В боте дополнительно учитываются рост, возраст, активность и опыт тренировок.</p>
+  <div class="calc card rv">
+   <div>
+    <div class="mu" style="font-size:13px">Твой вес</div>
+    <div class="wv"><span id="wv">73</span> кг</div>
+    <input type="range" id="rg" min="50" max="110" value="73" aria-label="Твой вес в килограммах">
+    <div class="mu" style="font-size:13px;margin-top:10px;display:flex;justify-content:space-between"><span>50 кг</span><span>110 кг</span></div>
+   </div>
+   <div>
+    <div class="mu" style="font-size:13px">Калорий в день</div>
+    <div class="kc"><span id="kc">3437</span><small>ккал</small></div>
+    <div class="macro"><div class="l"><span>Белки</span><b id="mp">161 г</b></div><div class="t"><i id="bp" style="background:var(--ac)"></i></div></div>
+    <div class="macro"><div class="l"><span>Жиры</span><b id="mf">96 г</b></div><div class="t"><i id="bf" style="background:#cfcdc7"></i></div></div>
+    <div class="macro"><div class="l"><span>Углеводы</span><b id="mc">482 г</b></div><div class="t"><i id="bc" style="background:#8d8b85"></i></div></div>
+   </div>
+  </div>
+  <p class="note">Формула: 2,2 г белка, 1,32 г жиров и 6,6 г углеводов на кг веса. Это ориентир, а не медицинская рекомендация.</p>
+ </div>
+</section>
+
+<section id="day">
+ <div class="wrap">
+  <div class="ey rv">Как выглядит день</div>
+  <h2 class="rv gt">Открой <em>один день</em> рациона</h2>
+  <p class="mu rv" style="max-width:560px">Реальный день из нашей базы для веса 73 кг. Листай приёмы пищи и нажимай «Съел».</p>
+  <div class="daygrid card rv" style="margin-top:34px">
+   <div>
+    <div class="tabs" id="tabs"></div>
+    <div id="meal"></div>
+    <div class="done"><span class="pill" id="mk"></span><button class="ck" id="ck">Съел</button></div>
+   </div>
+   <div style="display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap">
+    <div class="ring"><svg width="96" height="96" viewBox="0 0 96 96"><circle class="bg" cx="48" cy="48" r="41"/><circle class="fg" id="rf" cx="48" cy="48" r="41" stroke-dasharray="257.6" stroke-dashoffset="257.6"/></svg><b id="rt">0/4</b></div>
+    <div><div class="mu" style="font-size:13px">Съедено за день</div><div style="font-size:36px;font-weight:400;letter-spacing:-.03em"><span id="ek">0</span> <span class="mu" style="font-size:16px">из 3459 ккал</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="taste"><div class="wrap"><div class="ey rv">Масса со вкусом</div><h2>Не просто граммы. <em>Настоящая еда.</em></h2><p class="lead">Идеи приготовления из обычных продуктов. Книга рецептов пока в разработке.</p><div class="grid2"><article class="card food rv"><div class="foodmark">01 / ЗАВТРАК</div><h3>Овсяные блинчики с бананом</h3><p class="mu">Идея для вкусного начала дня.</p></article><article class="card food rv"><div class="foodmark">02 / ОБЕД</div><h3>Паста с курицей</h3><p class="mu">Сытное блюдо из привычных продуктов.</p></article><article class="card food rv"><div class="foodmark">03 / УЖИН</div><h3>Запечённый картофель с курицей</h3></article><article class="card food rv"><div class="foodmark">04 / ПЕРЕКУС</div><h3>Банановый коктейль</h3></article></div><p class="note">Иллюстративные идеи, не утверждённые рецепты персонального меню.</p></div></section>
+<section id="steps">
+ <div class="wrap">
+  <div class="ey rv">Как это работает</div>
+  <h2 class="rv gt">Четыре шага до <em>первого</em> дня</h2>
+  <div class="tl" id="tl">
+   <div class="fill" id="tlf"></div>
+   <div class="st"><span class="n">шаг 1</span><h3>Заходишь в бота</h3><p class="mu" style="margin:0">По кнопке на этой странице или по слову из рилса.</p><ul class="chk"><li style="--k:0">Бесплатно</li><li style="--k:1">Без регистрации и пароля</li></ul></div>
+   <div class="st"><span class="n">шаг 2</span><h3>Отвечаешь на вопросы</h3><p class="mu" style="margin:0">Вес, рост, бюджет и продукты, которые ты не ешь.</p><ul class="chk"><li style="--k:0">Около минуты</li><li style="--k:1">Только то, что влияет на расчёт</li></ul></div>
+   <div class="st"><span class="n">шаг 3</span><h3>Получаешь 3 дня бесплатно</h3><p class="mu" style="margin:0">Меняешь то, что не нравится, пока всё не устроит.</p><ul class="chk"><li style="--k:0">Граммовки под твой вес</li><li style="--k:1">Список покупок и цена</li><li style="--k:2">Замена приёмов пищи</li></ul></div>
+   <div class="st"><span class="n">шаг 4</span><h3>Решаешь, идти ли дальше</h3><p class="mu" style="margin:0">Если зашло, берёшь программу на 100 дней.</p><ul class="chk"><li style="--k:0">Платить заранее не нужно</li><li style="--k:1">Решение за тобой</li></ul></div>
+  </div>
+  <p style="margin-top:44px"><a class="btn" href="#" data-bot>Начать с бесплатных 3 дней <i>→</i></a></p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="ey rv">Что внутри</div>
+  <h2 class="rv gt">Не советы, а <em>готовый</em> рацион</h2>
+  <div class="bento">
+   <div class="card hv b1 rv"><div class="bn">100<em> дней</em></div><h3 style="margin-top:12px">Программа в три этапа</h3><p class="mu" style="margin:0">Каждый этап пересчитывается под твой новый вес.</p></div>
+   <div class="card hv b2 rv" style="--d:.1s"><div class="bn">4<em> приёма</em></div><h3 style="margin-top:12px">Завтрак, обед, ужин, перекус</h3><p class="mu" style="margin:0">С граммовками, калориями и БЖУ в каждом.</p></div>
+   <div class="card hv b3 rv"><span class="tag">Холодильник</span><h3>Покупки на 1–7 дней</h3><p class="mu" style="margin:0">Продукты собираются по списку с итогом.</p></div>
+   <div class="card hv b4 rv" style="--d:.1s"><span class="tag">Замены</span><h3>Не подошло? Меняешь</h3><p class="mu" style="margin:0">Исключённые тобой продукты в рацион не попадут.</p></div>
+   <div class="card hv b5 rv" style="--d:.2s"><span class="tag">Прогресс</span><h3>Кнопка «Съел»</h3><p class="mu" style="margin:0">Отметки сохраняются автоматически.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="ey rv">Холодильник</div>
+  <h2 class="rv gt">Список покупок <em>на любое</em> число дней</h2>
+  <p class="mu rv" style="max-width:560px">Выбери, на сколько дней закупаешься. Для примера считаем продукты дня выше, повторённого нужное число раз.</p>
+  <div class="dsel" id="dsel" role="group" aria-label="Число дней"></div>
+  <div class="chips" id="chips"></div>
+  <p class="note">В боте список собирается по реальным дням рациона, а не по одному дню.</p>
+ </div>
+</section>
+
+<section id="price">
+ <div class="wrap price">
+  <div>
+   <div class="ey rv">100MASS FULL · планируемая комплектация</div>
+   <h2 class="rv gt">Твои следующие <em>100 дней.</em></h2>
+   <div class="big rv" id="pr">1000 ₽</div>
+   <p class="mu" style="margin:8px 0 24px">разовый платёж, около 10 ₽ в день</p>
+   <a class="btn" href="#" data-bot>Попробовать 3 дня бесплатно <i>→</i></a>
+   <p class="note">Сначала бесплатные 3 дня, платить сразу не нужно.</p>
+  </div>
+  <div class="card rv">
+   <ul class="list ok">
+    <li>Рацион на каждый день под твой вес</li>
+    <li>3 этапа, каждый пересчитывается под новый вес</li>
+    <li>Список покупок и цена на любую неделю</li>
+    <li>Замена приёмов пищи и исключение продуктов</li>
+    <li>Отметки прогресса, которые сохраняются сами</li>
+    <li><span class="todo">Бонус: рецепты «Масса со вкусом»</span> <span class="mu">— в разработке</span></li><li><span class="todo">Бонус: 90 минут на кухне</span> — планируемый гид по готовке на три дня</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="ey rv">Честно о продукте</div>
+  <h2 class="rv gt">Кому подойдёт, а кому <em>нет</em></h2>
+  <div class="grid2">
+   <div class="card rv"><h3>Подойдёт</h3><ul class="list ok"><li>Студентам и тем, кто считает деньги</li><li>Тем, кто хочет набрать массу и не знает, что есть</li><li>Тем, кто готов готовить простые блюда из обычных продуктов</li></ul></div>
+   <div class="card rv" style="--d:.1s"><h3>Не подойдёт</h3><ul class="list"><li>Тем, кто ищет сушку или поддержание веса: сейчас только набор</li><li>Тем, кто исключает молоко и хлеб: вариантов у тебя будет мало</li><li>Тем, кто ждёт гарантированных килограммов за срок: мы такого не обещаем</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="ey rv">Вопросы</div>
+  <h2 class="rv gt">Частые <em>вопросы</em></h2>
+  <div style="margin-top:28px" class="rv">
+   <details><summary>Как считаются калории?</summary><p>Основной обмен считаем по формуле Миффлина — Сан-Жеора по твоим весу, росту, возрасту и полу. Затем умножаем на коэффициент активности и добавляем излишек для набора. Это стартовая точка: если вес не растёт две недели, рацион корректируют.</p></details>
+   <details><summary>Сколько стоит еда по этому рациону?</summary><p>В приложении видна стоимость каждого приёма пищи, дня и списка покупок. Цены ориентировочные, заданы вручную и могут отличаться в твоём магазине.</p></details>
+   <details><summary>Что, если я не ем какие-то продукты?</summary><p>В анкете ты отмечаешь такие продукты, и они не попадут в ваш рацион. Но чем больше ты исключаешь, тем меньше остаётся вариантов для замены.</p></details>
+   <details><summary>Что если я передумаю?</summary><p><span class="todo">Условия возврата будут опубликованы до начала продаж.</span></p></details>
+   <details><summary>Сохранится ли мой прогресс?</summary><p>Отметки сохраняются автоматически на твоём устройстве. В версии для Telegram прогресс будет храниться в твоём аккаунте.</p></details>
+   <details><summary>Сколько веса я наберу?</summary><p>Мы не обещаем конкретных цифр: результат зависит от тренировок, сна и дисциплины. Рацион даёт расчёт и план питания, а не гарантию.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta-final">
+ <div class="wrap" style="position:relative">
+  <h2 class="rv gt">Начни с <em>трёх дней</em> бесплатно</h2>
+  <p class="lead rv">Четыре вопроса, и у тебя есть рацион под твой вес, список покупок и цена.</p>
+  <div class="rv"><a class="btn" href="#" data-bot>Забрать рацион <i>→</i></a></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><strong style="font-weight:400;color:#fff">MASS100</strong></div>
+  <div>Связь: <a href="#" data-contact class="todo">Контакты будут добавлены перед запуском</a></div>
+  <div><a href="#" data-offer class="todo">Оферта — до начала продаж</a> · <span class="todo">Реквизиты — до начала продаж</span></div>
+ </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+var BOT="#";
+var CONTACT="#";
+var OFFER="#";
+(function(){
+ document.documentElement.className="";
+ var $=function(s){return document.querySelector(s)};
+ [["data-bot",BOT],["data-contact",CONTACT],["data-offer",OFFER]].forEach(function(p){
+  document.querySelectorAll("["+p[0]+"]").forEach(function(a){a.setAttribute("href",p[1])})
+ });
+ var tt;function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(tt);tt=setTimeout(function(){t.className=""},2800)}
+ document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-bot]");
+  if(a&&BOT==="#"){e.preventDefault();toast("Ссылка на бота пока не подключена. Впишите её в переменную BOT.")}
+  var b=e.target.closest("[data-contact],[data-offer]");
+  if(b&&b.getAttribute("href")==="#")e.preventDefault();
+ });
+
+
+ /* h1: градиент через слова, одинаковый слева направо в каждой строке */
+ function h1g(){var h=$("#h1"),W=h.offsetWidth;h.querySelectorAll("b").forEach(function(b){b.classList.add("gt-w");b.style.backgroundSize=W+"px 100%";b.style.backgroundPosition=(-(b.parentNode.offsetLeft))+"px 0"})}
+ h1g();addEventListener("resize",h1g);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(h1g);
+ /* reveal */
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+ document.querySelectorAll(".rv,.words").forEach(function(n){io.observe(n)});
+
+ /* scroll bar, parallax, sticky */
+ var bar=$("#bar"),arcs=document.querySelectorAll(".hero .arc");
+ var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function onScroll(){
+  var h=document.documentElement,y=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;
+  bar.style.width=(mx>0?y/mx*100:0)+"%";
+  if(!reduce){arcs.forEach(function(a,i){a.style.transform="translateY("+(y*(.12+i*.08))+"px)"})}
+  var tl=$("#tl"),r=tl.getBoundingClientRect(),vh=innerHeight;
+  var p=Math.max(0,Math.min(1,(vh*.6-r.top)/r.height));
+  $("#tlf").style.height=(p*(r.height-12))+"px";
+ }
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+ /* timeline steps */
+ var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in")}})},{threshold:.6,rootMargin:"0px 0px -10% 0px"});
+ document.querySelectorAll(".st").forEach(function(n){sio.observe(n)});
+
+ /* card glow follows pointer */
+ document.querySelectorAll(".card.hv").forEach(function(c){
+  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+ });
+
+ /* phone: tiles fill */
+ var tiles=$("#tiles"),i;
+ for(i=1;i<=10;i++){var t=document.createElement("div");t.className="tile";t.textContent=i;tiles.appendChild(t)}
+ var tn=tiles.children,cur=0;
+ function tick(){
+    Array.prototype.forEach.call(tn,function(x,k){x.className="tile"+(k<cur?" on":"")+(k===cur?" cur":"")});
+  $("#pday").textContent="день "+(cur+1);$("#pm").style.width=(cur/10*100)+"%";$("#pc").textContent=cur+" из 10 дней";
+  cur=(cur+1)%10;
+ }
+ tick();if(!reduce)setInterval(tick,1100);else{cur=4;tick()}
+
+ /* count-up helper */
+ function anim(el,to,fmt){
+  var from=+el.dataset.v||0,t0=null,d=reduce?1:600;
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);else el.dataset.v=to}
+  requestAnimationFrame(f);
+ }
+
+ /* calculator */
+ var rg=$("#rg");
+ function calc(){
+  var w=+rg.value,k=Math.round(w*47.08),p=Math.round(w*2.2),f=Math.round(w*1.32),c=Math.round(w*6.6);
+  $("#wv").textContent=w;
+  rg.style.setProperty("--p",((w-50)/60*100)+"%");
+  anim($("#kc"),k,String);
+  $("#mp").textContent=p+" г";$("#mf").textContent=f+" г";$("#mc").textContent=c+" г";
+  var s=p*4+f*9+c*4;
+  $("#bp").style.width=(p*4/s*100)+"%";$("#bf").style.width=(f*9/s*100)+"%";$("#bc").style.width=(c*4/s*100)+"%";
+ }
+ rg.addEventListener("input",calc);calc();
+
+ /* day card */
+ var M=[["Завтрак",1036,26,31,165,[["Хлеб",155],["Сок",412],["Печенье",62],["Сыр 15%",41]]],["Обед",1380,103,67,104,[["Хлеб",199],["Голени",491],["Грецкий орех",27],["Яйца",137]]],["Ужин",694,19,6,148,[["Банан",330],["Хлеб",144],["Овощи",200]]],["Перекус",349,12,11,52,[["Изюм",18],["Молоко 3,2%",172],["Хлеб",69]]]];
+ var done=[0,0,0,0],sel=0,TOT=3459;
+ var tabs=$("#tabs");
+ M.forEach(function(m,i){var b=document.createElement("button");b.className="tb";b.textContent=m[0];b.onclick=function(){sel=i;draw()};tabs.appendChild(b)});
+ function draw(){
+  var m=M[sel];
+  Array.prototype.forEach.call(tabs.children,function(b,i){b.className="tb"+(i===sel?" on":"")+(done[i]?" dn":"")});
+  var h="";m[5].forEach(function(x,j){h+='<div class="row" style="animation-delay:'+j*.07+'s"><span>'+x[0]+'</span><b>'+x[1]+' г</b></div>'});
+  $("#meal").innerHTML=h;
+  $("#mk").textContent=m[1]+" ккал | Б "+m[2]+" Ж "+m[3]+" У "+m[4];
+  var ck=$("#ck");ck.className="ck"+(done[sel]?" on":"");ck.textContent=done[sel]?"Съел ✓":"Съел";
+  var n=0,e=0;done.forEach(function(d,i){if(d){n++;e+=M[i][1]}});
+  $("#rt").textContent=n+"/4";$("#rf").style.strokeDashoffset=257.6*(1-n/4);
+  anim($("#ek"),e,String);
+ }
+ $("#ck").onclick=function(){done[sel]=done[sel]?0:1;draw();if(done[sel]&&sel<3){setTimeout(function(){sel++;draw()},450)}};
+ draw();
+
+ /* fridge */
+ var P={};M.forEach(function(m){m[5].forEach(function(x){var n=x[0].replace(" 15%","").replace(" 3,2%","");P[n]=(P[n]||0)+x[1]})});
+ var ds=$("#dsel"),days=3;
+ for(i=1;i<=7;i++){(function(n){var b=document.createElement("button");b.textContent=n;b.onclick=function(){days=n;fr()};ds.appendChild(b)})(i)}
+ function fr(){
+  Array.prototype.forEach.call(ds.children,function(b,k){b.className=k+1===days?"on":""});
+  var h="",j=0;Object.keys(P).forEach(function(k){var g=P[k]*days;var s=g>=1000?(g/1000).toFixed(1).replace(".",",")+" кг":g+" г";h+='<div class="chip" style="--d:'+(j++*.04)+'s">'+k+'<b>'+s+'</b></div>'});
+  $("#chips").innerHTML=h;
+ }
+ fr();
+})();
+</script>
+</body>
+</html>
